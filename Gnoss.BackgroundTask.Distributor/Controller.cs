@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Data;
@@ -63,7 +63,7 @@ namespace Es.Riam.Gnoss.ServicioRepartoColas
         private LiveDS mLiveDSMiembros = new LiveDS();
 
         /// <summary>
-        /// Lista con los nombres de las ontolog�as de las que hay que descartar las filas de sus recursos.
+        /// Lista con los nombres de las ontologías de las que hay que descartar las filas de sus recursos.
         /// </summary>
         private List<string> mOntologiasDescartarFilas;
 
@@ -78,7 +78,7 @@ namespace Es.Riam.Gnoss.ServicioRepartoColas
         /// <summary>
         /// Constructor.
         /// </summary>
-        /// <param name="pFicheroConfiguracionBD">Ruta al archivo de configuraci�n de la base de datos</param>
+        /// <param name="pFicheroConfiguracionBD">Ruta al archivo de configuración de la base de datos</param>
         public Controller(IServiceScopeFactory scopedFactory, ConfigService configService, ILogger<Controller> logger, ILoggerFactory loggerFactory)
             : base(scopedFactory, configService,logger,loggerFactory)
         {
@@ -93,7 +93,7 @@ namespace Es.Riam.Gnoss.ServicioRepartoColas
 
         #endregion
 
-        #region M�todos generales
+        #region Métodos generales
         
         public bool ProcesarItem(string pFila)
         {
@@ -141,7 +141,7 @@ namespace Es.Riam.Gnoss.ServicioRepartoColas
         }
 
         /// <summary>
-        /// Procesa cada suscripcion para crear su notificaci�n a trav�s de RabbitMQ
+        /// Procesa cada suscripcion para crear su notificación a través de RabbitMQ
         /// </summary>
         private void RealizarMantenimientoRabbitMQ(LoggingService loggingService, bool reintentar = true)
         {
@@ -306,7 +306,7 @@ namespace Es.Riam.Gnoss.ServicioRepartoColas
         }
 
         /// <summary>
-        /// Carga las ontolog�as de las que se deben descartar filas.
+        /// Carga las ontologías de las que se deben descartar filas.
         /// </summary>
         private void CargarOntosDescartarFilas(GestorParametroAplicacion pParamApliDS)
         {
@@ -486,7 +486,7 @@ namespace Es.Riam.Gnoss.ServicioRepartoColas
             DocumentacionCN docCN = new DocumentacionCN(entityContext, loggingService, mConfigService, servicesUtilVirtuosoAndReplication, mLoggerFactory.CreateLogger<DocumentacionCN>(), mLoggerFactory);
             List<AD.EntityModel.Models.Documentacion.Documento> listaRecUsuProy = docCN.ObtenerListaRecursosUsuarioActualizarPorComunidad(perfilID);
             docCN.Dispose();
-            //crear lista de filas LiveUsuariosHTML con los 100 recursos m�s recientes de cada comunidad de este usuario
+            //crear lista de filas LiveUsuariosHTML con los 100 recursos más recientes de cada comunidad de este usuario
             List<LiveUsuariosDS.ColaUsuariosRow> listaFilas = new List<LiveUsuariosDS.ColaUsuariosRow>();
             List<Guid> listaDocumentosProcesados = new List<Guid>();
 
