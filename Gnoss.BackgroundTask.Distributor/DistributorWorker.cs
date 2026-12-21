@@ -11,25 +11,25 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Gnoss.BackgroundTask.Distributor
-{
-    public class DistributorWorker : Worker
-    {
-        private readonly ConfigService _configService;
-        private ILogger mlogger;
-        private ILoggerFactory mLoggerFactory;
-        public DistributorWorker(ConfigService configService, IServiceScopeFactory scopeFactory, ILogger<DistributorWorker> logger, ILoggerFactory loggerFactory) : base(logger, scopeFactory)
-        {
-            _configService = configService;
-            mlogger = logger;
-            mLoggerFactory = loggerFactory;
-        }
+namespace Gnoss.BackgroundTask.Distributor;
 
-        protected override List<ControladorServicioGnoss> ObtenerControladores()
-        {
-            List<ControladorServicioGnoss> controladores = new List<ControladorServicioGnoss>();
-            controladores.Add(new Controller(ScopedFactory, _configService, mLoggerFactory.CreateLogger<Controller>(), mLoggerFactory));
-            return controladores;
-        }
+public class DistributorWorker : Worker
+{
+    private readonly ConfigService _configService;
+    private ILogger mlogger;
+    private ILoggerFactory mLoggerFactory;
+
+    public DistributorWorker(ConfigService configService, IServiceScopeFactory scopeFactory, ILogger<DistributorWorker> logger, ILoggerFactory loggerFactory) : base(logger, scopeFactory)
+    {
+        _configService = configService;
+        mlogger = logger;
+        mLoggerFactory = loggerFactory;
+    }
+
+    protected override List<ControladorServicioGnoss> ObtenerControladores()
+    {
+        List<ControladorServicioGnoss> controladores = new List<ControladorServicioGnoss>();
+        controladores.Add(new Controller(ScopedFactory, _configService, mLoggerFactory.CreateLogger<Controller>(), mLoggerFactory));
+        return controladores;
     }
 }
